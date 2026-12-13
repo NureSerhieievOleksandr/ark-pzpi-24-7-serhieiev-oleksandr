@@ -36,4 +36,4 @@ public:
         return 0.0;
     }
 };
-}  // namespace app::delivery
+}
