@@ -47,4 +47,4 @@ private:
         std::cout << "Receipt saved. Total amount: " << total << '\n';
     }
 };
-}  // namespace app::order
+}
