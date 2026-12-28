@@ -1,0 +1,79 @@
+МІНІСТЕРСТВО ОСВІТИ І НАУКИ УКРАЇНИ
+ХАРКІВСЬКИЙ НАЦІОНАЛЬНИЙ УНІВЕРСИТЕТ РАДІОЕЛЕКТРОНІКИ
+Факультет комп'ютерних наук
+Кафедра програмної інженерії
+
+ЗВІТ
+до практичного завдання № 1
+з дисципліни «Аналіз та рефакторинг коду»
+на тему: «Основні рекомендації написання коду для мови програмування C++»
+
+Виконав: ст. гр. ПЗПІ-24-7 Сергєєв О. В.
+Перевірив: ст. викл. кафедри ПІ Сокорчук І. П.
+Харків 2026
+
+1 ІСТОРІЯ ЗМІН
+1 | 30.11.2026 | 0.1 | Створено розділ «Завдання»
+2 | 30.11.2026 | 0.1 | Створено розділи «Мета роботи» та «Опис виконаної роботи»
+3 | 05.12.2026 | 0.2 | Додано висновки, джерела та додатки А, Б, В
+
+2 ЗАВДАННЯ
+Підготувати й оформити у вигляді презентації у форматі PDF доповідь українською мовою на тему «Основні рекомендації написання коду для обраної мови програмування C++». Звіт має містити титульну сторінку, мету роботи, висновки та додатки. Слайди презентації включено до звіту у вигляді додатка Б; кожен слайд має номер у правому нижньому куті. Презентацію необхідно представити на практичному занятті та оформити відеозапис доповіді у додатку А.
+
+3 МЕТА РОБОТИ
+Ознайомитися з офіційними стандартами та рекомендаціями щодо написання коду мовою C++, систематизувати правила оформлення програмного коду, набути навичок застосування інструментів автоматичної перевірки стилю, статичного аналізу й виконання рефакторингу коду відповідно до прийнятих індустріальних конвенцій.
+
+4 ОПИС ВИКОНАНОЇ РОБОТИ
+4.1 Стандарти кодування
+Основою роботи стали провідні стандарти спільноти та індустрії C++: C++ Core Guidelines (під редакцією Б'ярна Страуструпа та Герба Саттера), Google C++ Style Guide та LLVM Coding Standards. Мета стандартів — єдиний вигляд кодової бази, запобігання невизначеній поведінці (Undefined Behavior) і витокам пам'яті, спрощення читання й code review. Матеріал доповіді структуровано у 12 слайдів (додаток Б).
+
+4.2 Правила оформлення програмного коду
+- Структура файлу: UTF-8 без BOM, закінчення рядків LF. Інтерфейси у .h/.hpp, реалізація у .cpp. Захист заголовних файлів #pragma once або Include Guards. Порядок #include: від більш специфічних до стандартної бібліотеки. Заборона using namespace std; у заголовних файлах.
+- Іменування: класи, структури, enum class — PascalCase; функції та методи — PascalCase або camelCase; локальні змінні та параметри — snake_case; закриті поля класів — суфікс _; константи — префікс k.
+- Форматування: відступ 4 пробіли без табуляції; довжина рядка до 100 символів; відкриваюча дужка на тому самому рядку (K&R / Google); вказівники та посилання притискаються до типу; порядок секцій: public, protected, private.
+- Управління ресурсами та сучасний C++ (C++17/20): RAII, std::vector, std::string, std::unique_ptr, std::shared_ptr замість ручних new/delete; constexpr замість #define; nullptr замість NULL; enum class, [[nodiscard]], std::move.
+- Константна коректність та обробка помилок: const для незмінних сутностей, передача великих об'єктів за const T&, виключення std::invalid_argument / std::overflow_error, std::optional<T> замість -1.
+- Безпека коду: перевірка меж контейнерів, ініціалізація вказівників, static_cast замість C-style cast, std::string та std::format замість strcpy/sprintf.
+
+4.3 Програмні інструменти
+CMake (збирання), Clang-Format (.clang-format), Clang-Tidy (статичний аналіз та перевірка C++ Core Guidelines), Cppcheck (пошук помилок і витоків пам'яті), EditorConfig.
+
+4.4 Рефакторинг прикладу
+У початковому user_manager (додаток В.2) були using namespace std;, макрос MAX_USERS, некоректні імена, відкрите поле int* ids, ручний new[] без деструктора та повернення -1. Після рефакторингу (додаток В.3) клас UserManager final у app::service використовує static constexpr std::size_t kMaxUsers, приватний std::vector<int> (RAII), FindUserByIndex повертає std::optional<int> з [[nodiscard]] та const noexcept, а переповнення сигналізується std::overflow_error.
+
+5 ВИСНОВКИ
+Розглянуто стандарти C++ Core Guidelines, Google C++ Style Guide та LLVM Coding Standards. Систематизовано правила структури файлів, іменування, форматування, константної коректності, управління пам'яттю за принципом RAII та безпечної обробки помилок. Отримано навички налаштування Clang-Format, Clang-Tidy та Cppcheck. Виконано рефакторинг прикладу коду відповідно до стандартів C++17/20. Підготовлено презентацію з 12 слайдів та відеозапис доповіді.
+
+6 ВИКОРИСТАНІ ДЖЕРЕЛА
+1. Stroustrup B., Sutter H. C++ Core Guidelines. URL: https://isocpp.github.io/CppCoreGuidelines/
+2. Google C++ Style Guide. URL: https://google.github.io/styleguide/cppguide.html
+3. LLVM Coding Standards. URL: https://llvm.org/docs/CodingStandards.html
+4. cppreference.com C++ Reference. URL: https://en.cppreference.com/
+5. Meyers S. Effective Modern C++. O'Reilly Media, 2014. 334 p.
+6. Clang-Format Documentation. URL: https://clang.llvm.org/docs/ClangFormat.html
+7. Clang-Tidy Documentation. URL: https://clang.llvm.org/extra/clang-tidy/
+8. Cppcheck. URL: https://cppcheck.sourceforge.io/
+9. Martin R. C. Clean Code. Prentice Hall, 2008. 464 p.
+10. Fowler M. Refactoring. 2nd ed. Addison-Wesley, 2018. 448 p.
+
+ДОДАТОК А. Відеозапис
+Відеозапис доповіді: https://youtu.be/IdSS-siPwgg
+Хронологічний опис відеозапису:
+00:00 - Вступ, тема доповіді та план (слайди 1-2)
+00:50 - Навіщо потрібні кодові конвенції, стандарти C++ (слайд 3)
+01:48 - Структура файлів у проєкті (слайд 4)
+03:00 - Правила іменування (слайд 5)
+04:15 - Форматування коду (слайд 6)
+05:26 - Управління пам'яттю (RAII) та сучасний C++17/20 (слайд 7)
+06:56 - Константна коректність та обробка помилок (слайд 8)
+08:01 - Безпека коду в C++ (слайд 9)
+09:01 - Інструменти автоматизації: Clang-Format, Clang-Tidy, Cppcheck (слайд 10)
+09:53 - Приклад рефакторингу коду до та після (слайд 11)
+11:57 - Висновки (слайд 12)
+
+ДОДАТОК В. Посилання на програмний код
+В.1 CoreGuidelinesExample.cpp: https://github.com/NureSerhieievOleksandr/ark-pzpi-24-7-serhieiev-oleksandr/blob/main/Pract1/pzpi-24-7-serhieiev-oleksandr-pract1/CoreGuidelinesExample.cpp
+В.2 CodeBeforeRefactoring.cpp: https://github.com/NureSerhieievOleksandr/ark-pzpi-24-7-serhieiev-oleksandr/blob/main/Pract1/pzpi-24-7-serhieiev-oleksandr-pract1/CodeBeforeRefactoring.cpp
+В.3 CodeAfterRefactoring.cpp: https://github.com/NureSerhieievOleksandr/ark-pzpi-24-7-serhieiev-oleksandr/blob/main/Pract1/pzpi-24-7-serhieiev-oleksandr-pract1/CodeAfterRefactoring.cpp
+В.4 .clang-format: https://github.com/NureSerhieievOleksandr/ark-pzpi-24-7-serhieiev-oleksandr/blob/main/Pract1/pzpi-24-7-serhieiev-oleksandr-pract1/.clang-format
+В.5 .clang-tidy: https://github.com/NureSerhieievOleksandr/ark-pzpi-24-7-serhieiev-oleksandr/blob/main/Pract1/pzpi-24-7-serhieiev-oleksandr-pract1/.clang-tidy
