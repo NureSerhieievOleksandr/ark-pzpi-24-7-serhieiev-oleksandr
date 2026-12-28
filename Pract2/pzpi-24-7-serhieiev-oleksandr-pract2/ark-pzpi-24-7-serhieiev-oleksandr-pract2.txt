@@ -1,0 +1,77 @@
+МІНІСТЕРСТВО ОСВІТИ І НАУКИ УКРАЇНИ
+ХАРКІВСЬКИЙ НАЦІОНАЛЬНИЙ УНІВЕРСИТЕТ РАДІОЕЛЕКТРОНІКИ
+Факультет комп'ютерних наук
+Кафедра програмної інженерії
+
+ЗВІТ
+до практичного завдання № 2
+з дисципліни «Аналіз та рефакторинг коду»
+на тему: «Методи рефакторингу коду програмного забезпечення»
+
+Виконав: ст. гр. ПЗПІ-24-7 Сергєєв О. В.
+Перевірив: ст. викл. кафедри ПІ Сокорчук І. П.
+Харків 2026
+
+1 ІСТОРІЯ ЗМІН
+1 | 09.12.2026 | 0.1 | Створено розділи «Завдання», «Мета роботи» та «Опис виконаної роботи»
+2 | 13.12.2026 | 0.2 | Додано висновки, використані джерела та додатки А, Б, В
+
+2 ЗАВДАННЯ
+Підготувати і оформити у вигляді презентації у форматі .pdf доповідь українською мовою на тему «Методи рефакторингу коду програмного забезпечення», обравши 3 методи рефакторингу з книги Р. Мартіна «Чистий код: створення і рефакторинг за допомогою AGILE». Звіт оформити у форматі: титульна сторінка, мета роботи, висновки, додатки. Слайди презентації включити у звіт у вигляді додатка Б; кожен слайд повинен мати чіткий номер у правому нижньому куті. Презентацію необхідно представити на практичному занятті та оформити відеозапис доповіді у додатку А.
+
+3 МЕТА РОБОТИ
+Ознайомитися з принципами безпечного та системного рефакторингу програмного коду за книгою Роберта Мартіна «Чистий код», опанувати практичні методи покращення внутрішньої структури коду (виокремлення методу, заміну умовного оператора поліморфізмом та заміну магічних чисел іменованими константами), а також набути навичок їх застосування мовою програмування C++ із дотриманням принципів SOLID.
+
+4 ОПИС ВИКОНАНОЇ РОБОТИ
+4.1 Сутність рефакторингу за Р. Мартіном
+Рефакторинг — це процес зміни внутрішньої структури програмного забезпечення, що не впливає на його зовнішню поведінку, проте полегшує розуміння коду та спрощує його подальшу модифікацію. Необхідність рефакторингу виявляється за «запахами коду» (Code Smells). Головною передумовою безпечного проведення рефакторингу є наявність автоматизованих модульних тестів. Матеріал доповіді структуровано у 12 слайдів (додаток Б).
+
+4.2 Метод 1: Виокремлення методу (Extract Method)
+Проблема: монолітна функція ProcessOrder() (додаток В.1) поєднувала валідацію кошика, обчислення вартості та формування чека, порушуючи принцип SRP.
+Рішення: у ході рефакторингу (додаток В.2) логіку інкапсульовано у класі OrderProcessor final (простір імен app::order), а окремі кроки винесено у приватні методи ValidateCart(), CalculateTotalPrice() та SaveReceipt().
+
+4.3 Метод 2: Заміна умовного оператора поліморфізмом (Replace Conditional with Polymorphism)
+Проблема: функція CalculateDeliveryCost() (додаток В.3) використовувала оператор switch за DeliveryType, порушуючи принцип OCP.
+Рішення: створено інтерфейс IDeliveryStrategy (додаток В.4) із віртуальним деструктором та чисто віртуальним методом CalculateCost() const noexcept = 0, а кожну стратегію реалізовано окремим класом (CourierDelivery, PostalDelivery, PickupDelivery).
+
+4.4 Метод 3: Заміна «магічних чисел» іменованими константами (Replace Magic Numbers with Named Constants)
+Проблема: функція CalculateWeeklySalary() (додаток В.5) містила нетипізовані літерали 18, 40 та 1.5.
+Рішення: у класі PayrollCalculator (додаток В.6) літерали замінено на static constexpr int kMinEmploymentAge = 18, static constexpr int kStandardWorkWeekHours = 40 та static constexpr double kOvertimeMultiplier = 1.5.
+
+4.5 Безпека рефакторингу та інструменти контролю
+Цикл рефакторингу: запуск тестів (Green) -> атомарне перетворення -> повторний прогін тестів (Green) -> коміт у Git. Використано Clang-Tidy та GoogleTest.
+
+5 ВИСНОВКИ
+Вивчено принципи безпечного та системного рефакторингу програмного коду за книгою Роберта Мартіна «Чистий код». На практиці опановано та реалізовано мовою C++ три методи рефакторингу: Extract Method, Replace Conditional with Polymorphism та Replace Magic Numbers with Named Constants. Підтверджено, що вони знижують цикломатичну складність, усувають дублювання та забезпечують дотримання принципів SOLID (SRP та OCP). Підготовлено презентацію з 12 слайдів, розміщено код на GitHub та оформлено відеозапис доповіді.
+
+6 ВИКОРИСТАНІ ДЖЕРЕЛА
+1. Мартін Р. Чистий код: створення і рефакторинг за допомогою AGILE. Харків: Фабула, 2019. 416 с.
+2. Fowler M. Refactoring: Improving the Design of Existing Code. 2nd ed. Addison-Wesley, 2018. 448 p.
+3. Stroustrup B., Sutter H. C++ Core Guidelines. URL: https://isocpp.github.io/CppCoreGuidelines/
+4. Google C++ Style Guide. URL: https://google.github.io/styleguide/cppguide.html
+5. Clang-Tidy Documentation. URL: https://clang.llvm.org/extra/clang-tidy/
+6. GoogleTest User's Guide. URL: https://google.github.io/googletest/
+
+ДОДАТОК А. Відеозапис
+Відеозапис доповіді: https://youtu.be/ROfP1Yz8wrs?si=dUKTCdB80yBlZG5F
+Хронологічний опис відеозапису:
+00:00 - Вступ, тема доповіді та відомості про виконавця (слайд 1)
+00:18 - План доповіді (слайд 2)
+01:05 - Сутність рефакторингу за Р. Мартіном та ознаки «запахів коду» (слайд 3)
+02:13 - Метод 1: Виокремлення методу (Extract Method) (слайд 4)
+03:12 - Метод 1: Приклад до та після мовою C++ (слайд 5)
+04:15 - Метод 2: Заміна умовного оператора поліморфізмом (слайд 6)
+05:12 - Метод 2: Приклад до та після мовою C++ (слайд 7)
+06:08 - Метод 3: Заміна «магічних чисел» іменованими константами (слайд 8)
+07:08 - Метод 3: Приклад до та після мовою C++ (слайд 9)
+07:50 - Порівняльний аналіз застосованих методів (слайд 10)
+08:36 - Процес безпечного рефакторингу та інструменти контролю (слайд 11)
+09:27 - Висновки (слайд 12)
+
+ДОДАТОК В. Посилання на програмний код
+В.1 ExtractMethodBefore.cpp: https://github.com/NureSerhieievOleksandr/ark-pzpi-24-7-serhieiev-oleksandr/blob/main/Pract2/pzpi-24-7-serhieiev-oleksandr-pract2/ExtractMethodBefore.cpp
+В.2 ExtractMethodAfter.cpp: https://github.com/NureSerhieievOleksandr/ark-pzpi-24-7-serhieiev-oleksandr/blob/main/Pract2/pzpi-24-7-serhieiev-oleksandr-pract2/ExtractMethodAfter.cpp
+В.3 PolymorphismBefore.cpp: https://github.com/NureSerhieievOleksandr/ark-pzpi-24-7-serhieiev-oleksandr/blob/main/Pract2/pzpi-24-7-serhieiev-oleksandr-pract2/PolymorphismBefore.cpp
+В.4 PolymorphismAfter.cpp: https://github.com/NureSerhieievOleksandr/ark-pzpi-24-7-serhieiev-oleksandr/blob/main/Pract2/pzpi-24-7-serhieiev-oleksandr-pract2/PolymorphismAfter.cpp
+В.5 MagicNumbersBefore.cpp: https://github.com/NureSerhieievOleksandr/ark-pzpi-24-7-serhieiev-oleksandr/blob/main/Pract2/pzpi-24-7-serhieiev-oleksandr-pract2/MagicNumbersBefore.cpp
+В.6 MagicNumbersAfter.cpp: https://github.com/NureSerhieievOleksandr/ark-pzpi-24-7-serhieiev-oleksandr/blob/main/Pract2/pzpi-24-7-serhieiev-oleksandr-pract2/MagicNumbersAfter.cpp
